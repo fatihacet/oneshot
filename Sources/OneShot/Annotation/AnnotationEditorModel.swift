@@ -73,7 +73,7 @@ final class AnnotationEditorModel: ObservableObject {
     let pointSize: CGSize
 
     @Published private(set) var document = AnnotationDocument()
-    @Published var tool = AnnotationTool.arrow {
+    @Published var tool = AnnotationTool.pen {
         didSet { if tool != .select { selectedID = nil } }
     }
     @Published var color = AnnotationEditorModel.palette[0].color {
