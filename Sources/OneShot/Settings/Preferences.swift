@@ -48,6 +48,7 @@ enum PrefKey {
     static let hideDesktopWidgets = "hideDesktopWidgets"
     static let uploadAfterCapture = "uploadAfterCapture"
     static let copyLinkAfterUpload = "copyLinkAfterUpload"
+    static let presignedFolderWarningShown = "presignedFolderWarningShown"
     static let uploadFileNamePattern = "uploadFileNamePattern"
     static let historyEnabled = "historyEnabled"
     static let historyRetentionDays = "historyRetentionDays"

@@ -10,8 +10,13 @@ struct UploadRecord: Codable, Identifiable, Equatable {
     var contentType: String
     /// Bucket settings at upload time, so the object can be deleted after settings change.
     var configuration: S3Configuration
+    /// Every object of a folder upload; `key` is then its index.html.
+    var folderKeys: [String]? = nil
 
-    var fileName: String { (key as NSString).lastPathComponent }
+    var fileName: String {
+        guard folderKeys != nil else { return (key as NSString).lastPathComponent }
+        return ((key as NSString).deletingLastPathComponent as NSString).lastPathComponent + "/"
+    }
 }
 
 /// Uploads made from this Mac, stored as JSON in Application Support.
@@ -40,10 +45,12 @@ final class UploadHistory: ObservableObject {
         save()
     }
 
-    /// Deletes the object from its bucket, then forgets the record.
+    /// Deletes the object, or every object of a folder upload, from its bucket, then forgets the record.
     func deleteRemote(_ record: UploadRecord) async throws {
         let client = try UploadSettings.client(for: record.configuration)
-        try await client.deleteObject(key: record.key)
+        for key in record.folderKeys ?? [record.key] {
+            try await client.deleteObject(key: key)
+        }
         remove(record)
     }
 

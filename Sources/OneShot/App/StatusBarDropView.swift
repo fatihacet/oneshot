@@ -1,12 +1,13 @@
 import AppKit
 
-/// A transparent overlay on the menu bar button that accepts dropped files.
+/// A transparent overlay on the menu bar button that accepts dropped files and folders.
+/// `onDrop` is told whether ⌥ was held, which zips folders.
 /// Clicks pass through to the button, which opens the menu or stops a recording.
 final class StatusBarDropView: NSView {
     private weak var button: NSStatusBarButton?
-    private let onDrop: @MainActor ([URL]) -> Void
+    private let onDrop: @MainActor ([URL], Bool) -> Void
 
-    init(button: NSStatusBarButton, onDrop: @escaping @MainActor ([URL]) -> Void) {
+    init(button: NSStatusBarButton, onDrop: @escaping @MainActor ([URL], Bool) -> Void) {
         self.button = button
         self.onDrop = onDrop
         super.init(frame: .zero)
@@ -31,7 +32,7 @@ final class StatusBarDropView: NSView {
         let urls = info.draggingPasteboard.readObjects(
             forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]
         ) as? [URL] ?? []
-        return urls.filter { (try? $0.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true }
+        return urls.filter(Uploader.isUploadable)
     }
 
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
@@ -48,7 +49,8 @@ final class StatusBarDropView: NSView {
         button?.highlight(false)
         let urls = fileURLs(from: sender)
         guard !urls.isEmpty else { return false }
-        MainActor.assumeIsolated { onDrop(urls) }
+        let zip = NSEvent.modifierFlags.contains(.option)
+        MainActor.assumeIsolated { onDrop(urls, zip) }
         return true
     }
 }

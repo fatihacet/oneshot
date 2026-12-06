@@ -23,10 +23,12 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         Self.shared = self
     }
 
-    /// Files dropped on the menu bar icon are uploaded.
+    /// Files and folders dropped on the menu bar icon are uploaded; with ⌥ held, folders are zipped.
     private func installDropTarget() {
         guard let button = statusItem.button else { return }
-        let dropView = StatusBarDropView(button: button) { urls in Uploader.shared.upload(filesAt: urls) }
+        let dropView = StatusBarDropView(button: button) { urls, zip in
+            Uploader.shared.upload(filesAt: urls, folders: zip ? .zip : .files)
+        }
         dropView.frame = button.bounds
         dropView.autoresizingMask = [.width, .height]
         button.addSubview(dropView)
@@ -184,7 +186,8 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         let fromClipboard = ClosureMenuItem(title: "From Clipboard") { Uploader.shared.uploadClipboard() }
         fromClipboard.isEnabled = !Uploader.clipboardFileURLs().isEmpty || NSImage.canInit(with: .general)
         submenu.addItem(fromClipboard)
-        submenu.addItem(ClosureMenuItem(title: "Choose Files…") { Uploader.shared.chooseFiles() })
+        submenu.addItem(ClosureMenuItem(title: "Choose Files or Folders…") { Uploader.shared.chooseFiles() })
+        submenu.addItem(ClosureMenuItem(title: "Choose Folder as Zip…") { Uploader.shared.chooseFiles(folders: .zip) })
 
         let recordings = Uploader.recentRecordings()
         if !recordings.isEmpty {
@@ -205,7 +208,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         }
 
         submenu.addItem(.separator())
-        let hint = NSMenuItem(title: "Or drop files on the menu bar icon", action: nil, keyEquivalent: "")
+        let hint = NSMenuItem(title: "Or drop files or folders on the menu bar icon (⌥ to zip)", action: nil, keyEquivalent: "")
         hint.isEnabled = false
         submenu.addItem(hint)
         return submenu
