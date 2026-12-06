@@ -49,7 +49,7 @@ Pick full screen, a window or an area, choose the resolution, your camera and mi
 
 ## ✏️ Annotate in seconds
 
-Arrows, lines, rectangles, ellipses, pen, highlighter, text, numbered steps, pixelate and crop, each one key away (<kbd>A</kbd>, <kbd>N</kbd>, <kbd>X</kbd>…), with undo and redo. Pixelate API keys and emails before you share.
+Arrows, lines, rectangles, ellipses, pen, highlighter, text, numbered steps, pixelate and crop, each one key away (<kbd>A</kbd>, <kbd>N</kbd>, <kbd>X</kbd>…), with undo and redo. Pixelate API keys and emails before you share. Any image opens in the editor from Finder's right-click menu, too.
 
 <p align="center"><img src="docs/images/annotate.png" width="900" alt="The annotation editor with an arrow, numbered steps and a pixelated API key"></p>
 
@@ -79,7 +79,7 @@ The menu bar menu shows the actions you gave a shortcut first; everything else i
     <td width="50%" valign="top"><strong>📜 Scrolling capture</strong><br>Scroll by hand or let OneShot auto-scroll; frames are stitched live, with sticky headers kept once.</td>
   </tr>
   <tr>
-    <td valign="top"><strong>☁️ Upload to your own storage</strong><br>AWS S3, Cloudflare R2, Backblaze B2 or MinIO. Public, custom domain or presigned links, copied to the clipboard. <kbd>⌥⌘4</kbd> captures and uploads in one go. Upload any file, folder or recent recording from the menu, or drop them on the menu bar icon. Folders keep their structure, so an HTML project opens as a site (other folders get a file list); hold <kbd>⌥</kbd> while dropping to upload a .zip instead.</td>
+    <td valign="top"><strong>☁️ Upload to your own storage</strong><br>AWS S3, Cloudflare R2, Backblaze B2 or MinIO. Public, custom domain or presigned links, copied to the clipboard. <kbd>⌥⌘4</kbd> captures and uploads in one go. Upload any file, folder or recent recording from the menu or Finder's right-click menu, or drop them on the menu bar icon. Folders keep their structure, so an HTML project opens as a site (other folders get a file list); hold <kbd>⌥</kbd> while dropping to upload a .zip instead.</td>
     <td valign="top"><strong>🔤 Copy text from anything</strong><br><kbd>⌃⇧⌘2</kbd> recognizes text in any area of the screen, and reads QR codes and barcodes, on-device.</td>
   </tr>
   <tr>

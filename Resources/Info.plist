@@ -47,6 +47,62 @@
     <string>OneShot shows your camera in a bubble while you record your screen.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>OneShot records your voice with your screen recordings.</string>
+    <!-- Finder's right-click menu. NSMessage names a method of FinderServices; an NSRequiredContext
+         makes the item enabled by default instead of off until turned on in System Settings. -->
+    <key>NSServices</key>
+    <array>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>OneShot: Annotate</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>annotateImages</string>
+            <key>NSPortName</key>
+            <string>OneShot</string>
+            <key>NSRequiredContext</key>
+            <dict/>
+            <key>NSSendFileTypes</key>
+            <array>
+                <string>public.image</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>OneShot: Add Background</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>addBackground</string>
+            <key>NSPortName</key>
+            <string>OneShot</string>
+            <key>NSRequiredContext</key>
+            <dict/>
+            <key>NSSendFileTypes</key>
+            <array>
+                <string>public.image</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>OneShot: Upload</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>uploadFiles</string>
+            <key>NSPortName</key>
+            <string>OneShot</string>
+            <key>NSRequiredContext</key>
+            <dict/>
+            <key>NSSendFileTypes</key>
+            <array>
+                <string>public.item</string>
+            </array>
+        </dict>
+    </array>
     <key>SUFeedURL</key>
     <string>https://github.com/fatihacet/oneshot/releases/latest/download/appcast.xml</string>
     <key>SUPublicEDKey</key>
