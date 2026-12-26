@@ -7,6 +7,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
     case captureAreaToClipboard
     case captureAreaAndUpload
     case captureAreaAndPin
+    case captureAreaAndAnnotate
     case capturePreviousArea
     case captureWindow
     case captureScrolling
@@ -26,6 +27,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .captureAreaToClipboard: return "Capture Area to Clipboard"
         case .captureAreaAndUpload: return "Capture Area and Upload"
         case .captureAreaAndPin: return "Capture Area and Pin"
+        case .captureAreaAndAnnotate: return "Capture Area and Annotate"
         case .capturePreviousArea: return "Capture Previous Area"
         case .captureWindow: return "Capture Window"
         case .captureScrolling: return "Capture Scrolling Area"
@@ -44,6 +46,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .captureAreaToClipboard: return "Copies only. No preview, no file."
         case .captureAreaAndUpload: return "Uploads and copies the link. No preview, no file."
         case .captureAreaAndPin: return "Pins the capture above other windows. No preview, no file."
+        case .captureAreaAndAnnotate: return "Opens the capture in the annotation editor. No preview, no file."
         case .captureAreaWithTimer: return "Select an area, then capture after the self-timer."
         case .captureScrolling: return "Select an area, then scroll to capture long pages."
         case .recordVideo: return "Opens the recording panel. Press again to stop."
@@ -81,8 +84,8 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
             return HotKey(keyCode: UInt32(kVK_ANSI_2), modifiers: commandShift)
         case .capturePreviousArea:
             return HotKey(keyCode: UInt32(kVK_ANSI_4), modifiers: commandShift | HotKey.option)
-        case .captureWindow, .captureScrolling, .captureAreaWithTimer, .captureFullscreenWithTimer, .openHistory,
-             .recordVideo, .recordGIF:
+        case .captureAreaAndAnnotate, .captureWindow, .captureScrolling, .captureAreaWithTimer,
+             .captureFullscreenWithTimer, .openHistory, .recordVideo, .recordGIF:
             return nil
         case .captureFullscreen:
             return HotKey(keyCode: UInt32(kVK_ANSI_3), modifiers: commandShift)
@@ -105,6 +108,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
             }
             service.captureArea(output: .upload, delay: delay)
         case .captureAreaAndPin: service.captureArea(output: .pin, delay: delay)
+        case .captureAreaAndAnnotate: service.captureArea(output: .annotate, delay: delay)
         case .capturePreviousArea: service.capturePreviousArea(delay: delay)
         case .captureWindow: service.captureArea(startInWindowMode: true, delay: delay)
         case .captureScrolling: service.captureScrolling(delay: delay)

@@ -117,7 +117,7 @@ All shortcuts can be changed or cleared in **Settings › Shortcuts**.
 | Capture Previous Area | <kbd>⌥⇧⌘4</kbd> |
 | Capture Fullscreen | <kbd>⇧⌘3</kbd> |
 | Capture Text (OCR) | <kbd>⌃⇧⌘2</kbd> |
-| Capture Window, Scrolling Area, timed captures, Record Screen, Record GIF, Open History | not set |
+| Capture Area and Annotate (opens the editor, no preview, no file), Capture Window, Scrolling Area, timed captures, Record Screen, Record GIF, Open History | not set |
 
 macOS reserves <kbd>⇧⌘3</kbd> and <kbd>⇧⌘4</kbd> for its own screenshot tool. OneShot offers to disable those on first launch; you can toggle them any time in **Settings › Shortcuts**. Other apps using the same shortcuts (for example CleanShot X or Dropshare) must release them too.
 
@@ -140,7 +140,7 @@ oneshot pin-clipboard
 oneshot --help
 ```
 
-Commands: `capture-area`, `capture-area-to-clipboard`, `capture-area-and-upload`, `capture-previous-area`, `capture-window`, `capture-scrolling`, `capture-fullscreen`, `capture-area-with-timer`, `capture-fullscreen-with-timer`, `capture-text`, `record-video`, `record-gif`, `stop-recording`, `pin-clipboard`, `upload-clipboard`, `annotate-clipboard`, `background-clipboard`, `open-history`, `open-settings`, `setup`.
+Commands: `capture-area`, `capture-area-to-clipboard`, `capture-area-and-upload`, `capture-area-and-pin`, `capture-area-and-annotate`, `capture-previous-area`, `capture-window`, `capture-scrolling`, `capture-fullscreen`, `capture-area-with-timer`, `capture-fullscreen-with-timer`, `capture-text`, `record-video`, `record-gif`, `stop-recording`, `pin-clipboard`, `upload-clipboard`, `annotate-clipboard`, `background-clipboard`, `open-history`, `open-settings`, `setup`.
 
 ## Permissions
 

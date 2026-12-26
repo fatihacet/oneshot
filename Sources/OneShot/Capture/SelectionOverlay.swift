@@ -19,16 +19,23 @@ final class SelectionOverlayController {
     private let snapshots: [DisplaySnapshot]
     private let windowInfos: [WindowInfo]
     private let allowsWindowMode: Bool
+    private let keepsFocus: Bool
     private var mode: SelectionMode
     private var windows: [SelectionOverlayWindow] = []
     private var views: [SelectionOverlayView] = []
     private var previousApp: NSRunningApplication?
     private var continuation: CheckedContinuation<SelectionResult, Never>?
 
-    init(snapshots: [DisplaySnapshot], windows: [WindowInfo], initialMode: SelectionMode, allowsWindowMode: Bool) {
+    /// - Parameter keepsFocus: Keep OneShot active after a selection, for flows that open a window next.
+    ///   Otherwise, and always when cancelled, the app that was active before gets the focus back.
+    init(
+        snapshots: [DisplaySnapshot], windows: [WindowInfo], initialMode: SelectionMode, allowsWindowMode: Bool,
+        keepsFocus: Bool = false
+    ) {
         self.snapshots = snapshots
         self.windowInfos = windows
         self.allowsWindowMode = allowsWindowMode
+        self.keepsFocus = keepsFocus
         self.mode = allowsWindowMode ? initialMode : .area
     }
 
@@ -126,7 +133,9 @@ final class SelectionOverlayController {
         windows.removeAll()
         views.removeAll()
         NSCursor.arrow.set()
-        if let previousApp, previousApp != NSRunningApplication.current {
+        var returnsFocus = !keepsFocus
+        if case .cancelled = result { returnsFocus = true }
+        if returnsFocus, let previousApp, previousApp != NSRunningApplication.current {
             NSApp.yieldActivation(to: previousApp)
             previousApp.activate()
         }

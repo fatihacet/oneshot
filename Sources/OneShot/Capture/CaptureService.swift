@@ -14,6 +14,8 @@ final class CaptureService {
         case upload
         /// Pin above other windows: no Quick Access preview, no file.
         case pin
+        /// Open in the annotation editor: no Quick Access preview, no file.
+        case annotate
         /// Recognize text in the selection and copy it.
         case text
     }
@@ -33,7 +35,8 @@ final class CaptureService {
                 snapshots: snapshots,
                 windows: windows,
                 initialMode: startInWindowMode ? .window : .area,
-                allowsWindowMode: output != .text
+                allowsWindowMode: output != .text,
+                keepsFocus: output == .annotate
             )
             self.overlay = controller
             let result = await controller.run()
@@ -162,6 +165,10 @@ final class CaptureService {
             if Preferences.playSound { SoundPlayer.playCapture() }
             HistoryRecorder.record(&capture, savedURL: nil)
             PinManager.shared.pin(capture)
+        case .annotate:
+            if Preferences.playSound { SoundPlayer.playCapture() }
+            HistoryRecorder.record(&capture, savedURL: nil)
+            AnnotationEditorWindowController.shared.open(capture)
         case .image:
             if Preferences.playSound { SoundPlayer.playCapture() }
             if Preferences.copyToClipboard { ImageExporter.copyToClipboard(capture) }
